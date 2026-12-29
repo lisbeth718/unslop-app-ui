@@ -70,4 +70,4 @@ The scripts don't see everything. Each one's blind spots are listed in `SKILL.md
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The borrowed parts and their licences are in [NOTICE](NOTICE).

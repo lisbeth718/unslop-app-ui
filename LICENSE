@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-references/rules.md, references/details.md, references/examples.md and
-references/taste.md come from https://github.com/felipebasurto/unslop-ui,
-Copyright (c) 2026 Felipe Basurto, under the MIT License. Its licence text is in
-references/LICENSE-unslop-ui.
-
-Parts of references/part2.md come from https://github.com/gwevans/skills
-(skills/deslop-ui), Copyright (c) 2026 Grant Evans, under the MIT License. Its
-licence text is in references/LICENSE-deslop-ui.
