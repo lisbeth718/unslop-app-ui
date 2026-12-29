@@ -1,0 +1,5 @@
+<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:16px;font:16px/1.5 sans-serif}button,input{font:16px sans-serif;height:44px;box-sizing:border-box}a{position:relative;display:block;width:140px;line-height:20px}a:after{content:"";position:absolute;inset:-14px 0}.d{position:relative;width:24px}.d:after{content:"";position:absolute;inset:0 -10px}</style>
+<!-- 1 and 2: each stretched link takes presses of the one above it, with and without a span inside. 3: Delete reaches 6 px into the field. -->
+<a href="#a">First plain</a><a href="#b">Second plain</a><p style="height:60px"></p>
+<a href="#c"><span>First span</span></a><a href="#d"><span>Second span</span></a><p style="height:60px"></p>
+<div style="display:flex;gap:4px;width:320px"><input style="flex:1;min-width:0" aria-label="Item"><button class="d" aria-label="Delete">x</button></div>
