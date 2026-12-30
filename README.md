@@ -12,6 +12,7 @@ I run a lot of small apps, most of them built with AI agents, and their screens 
 - **Phones:** sideways scroll, buttons too small to press, a tap that lands on the neighbour
 - **What the screen gets wrong:** "failed" when nobody knows, "nothing here" when loading failed, a gap drawn as a zero
 - **One look on every page:** heading fonts and dark mode that differ from page to page
+- **Outside the app:** share images and emails that still have the old look
 
 It cleans a screen and keeps the app's own style. For a new design, see [real-site-design](https://github.com/lisbeth718/real-site-design).
 
@@ -24,7 +25,7 @@ npm install
 npx playwright install chromium   # only if you have neither Chrome nor a Playwright browser
 ```
 
-The rules work without the last two steps. The scripts need them, and Node 20 or newer. Other agents can read `SKILL.md` and follow it.
+The rules work without the last two steps. The scripts need Node 20 or newer, and all but `cards.mjs` need those two steps. Other agents can read `SKILL.md` and follow it.
 
 ## Use
 
@@ -32,16 +33,18 @@ Say it in your own words:
 
 - "Unslop the settings page."
 - "The lines don't match here. Find this in the whole app."
+- "Do our share images and emails match the site?"
 - "Check that every page has the same heading fonts and that dark mode works everywhere."
 
 ## The scripts
 
-They open your page in a browser and measure it.
+The first three open your page in a browser and measure it. `cards.mjs` needs no browser.
 
 ```
 node scripts/edges.mjs http://localhost:3000/pricing
 node scripts/craft.mjs http://localhost:3000/pricing
 node scripts/same.mjs http://localhost:3000 --shots ./shots
+node scripts/cards.mjs example.com --shots ./cards
 ```
 
 | Script | Finds |
@@ -49,10 +52,11 @@ node scripts/same.mjs http://localhost:3000 --shots ./shots
 | `edges.mjs` | Lines, buttons, cards and icons that should meet and are a few px off |
 | `craft.mjs` | Sideways scroll, small press areas, taps another control takes, faint text, figures that don't line up |
 | `same.mjs` | Heading levels in two fonts, parts that ignore dark mode, theme buttons that do nothing or forget |
+| `cards.mjs` | Share images that are missing, broken, the wrong size or shared with another page |
 
 Exit 0 means no hits, 1 is a hit, 2 means that a page could not be checked. Read the output too: `craft.mjs` counts the texts it could not judge under `not-measured` and still exits 0. A hit is a reason to look at the picture. Some are fine.
 
-`npm test` runs all three against small test pages with planted faults. Without a browser it prints SKIP and tests nothing.
+`npm test` runs all four against small test pages with planted faults. Without a browser only `cards.mjs` is tested and the others print SKIP.
 
 ## What it leaves alone
 
